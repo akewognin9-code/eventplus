@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>EventPlus Luxe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+    }
+
+    header {
+      background: linear-gradient(90deg, #ff512f, #dd2476);
+      color: white;
+      text-align: center;
+      padding: 25px;
+      border-bottom-left-radius: 25px;
+      border-bottom-right-radius: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 750px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 30px;
+      color: #ffd166;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      background: linear-gradient(90deg, #f7971e, #ffd200);
+      color: black;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      background: linear-gradient(90deg, #00c9ff, #92fe9d);
+      color: black;
+      margin-top: 5px;
+      font-weight: bold;
+    }
+
+    iframe {
+      width: 100%;
+      height: 180px;
+      border-radius: 12px;
+      border: none;
+      margin-top: 10px;
+    }
+
+    .payBox button {
+      background: linear-gradient(90deg, #00b09b, #96c93d);
+      margin-top: 8px;
+      color: black;
+    }
+
+    .review {
+      background: rgba(255,255,255,0.1);
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .calendar {
+      background: rgba(255,255,255,0.1);
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>EventPlus ✨</h1>
+  <p>Réserve, paie et choisis ta date</p>
+</header>
+
+<div class="container">
+
+  <h2>Créer un événement</h2>
+  <input id="title" placeholder="Nom événement">
+  <select id="type">
+    <option>Mariage</option>
+    <option>Anniversaire</option>
+    <option>Soirée</option>
+  </select>
+  <input id="ville" placeholder="Ville">
+  <input id="dateEvent" type="date">
+
+  <button onclick="addEvent()">Ajouter événement</button>
+
+  <h2>Événements disponibles</h2>
+  <div id="list"></div>
+
+  <h2>Avis clients</h2>
+  <input id="nameReview" placeholder="Ton nom">
+  <textarea id="textReview" placeholder="Ton avis..."></textarea>
+  <button onclick="addReview()">Envoyer avis</button>
+  <div id="reviews"></div>
+
+</div>
+
+<script>
+
+let events = [
+  {title:"Mariage luxe", type:"Mariage", ville:"Cocody", date:"2026-05-10", image:"https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac"},
+  {title:"Anniversaire VIP", type:"Anniversaire", ville:"Yopougon", date:"2026-05-12", image:"https://images.unsplash.com/photo-1530103862676-de8c9debad1d"},
+  {title:"Soirée plage", type:"Soirée", ville:"Bassam", date:"2026-05-15", image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"}
+];
+
+let reviews = [];
+
+function addEvent(){
+  let e = {
+    title: title.value,
+    type: type.value,
+    ville: ville.value,
+    date: dateEvent.value,
+    image: "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac"
+  };
+  events.push(e);
+  display();
+}
+
+function display(){
+  let html = "";
+
+  events.forEach(e => {
+    let mapUrl = "https://www.google.com/maps?q=" + encodeURIComponent(e.ville) + "&output=embed";
+
+    html += `
+      <div class="card">
+        <img src="${e.image}">
+        <h3>${e.title}</h3>
+        <div class="badge">${e.type}</div>
+        <p>📍 ${e.ville}</p>
+        <p>📅 ${e.date}</p>
+
+        <div class="calendar">
+          Réservation disponible à cette date
+        </div>
+
+        <button onclick="reserve('${e.title}')">WhatsApp réservation</button>
+
+        <div class="payBox">
+          <button onclick="payWave('0103670198','${e.title}')">Wave 0103670198</button>
+          <button onclick="payWave('0502278103','${e.title}')">Wave 0502278103</button>
+        </div>
+
+        <iframe src="${mapUrl}"></iframe>
+      </div>
+    `;
+  });
+
+  document.getElementById("list").innerHTML = html;
+}
+
+function reserve(name){
+  let numero="2250103670198";
+  let url="https://wa.me/"+numero+"?text="+encodeURIComponent("Réservation: "+name);
+  window.open(url,"_blank");
+}
+
+function payWave(num,event){
+  alert("💳 Paiement Wave\n\nÉvénement: "+event+"\nEnvoyez au: "+num+"\nPuis confirmez sur WhatsApp 📲");
+}
+
+function addReview(){
+  reviews.push({name:nameReview.value,text:textReview.value});
+  showReviews();
+}
+
+function showReviews(){
+  let html="";
+  reviews.forEach(r=>{
+    html+=`<div class="review"><b>${r.name}</b><p>${r.text}</p></div>`;
+  });
+  document.getElementById("reviews").innerHTML=html;
+}
+
+display();
+showReviews();
+
+</script>
+
+</body>
+</html>
